@@ -356,6 +356,7 @@ networking.firewall.allowedTCPPorts = [ 3389 ];
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];
   # networking.firewall.allowedUDPPorts = [ ... ];
+  networking.firewall.allowedUDPPorts = [ 2021 ]; # Bambu printer LAN discovery (SSDP)
   # Or disable the firewall altogether.
   # networking.firewall.enable = false;
 
