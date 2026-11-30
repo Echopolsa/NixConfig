@@ -193,6 +193,7 @@ environment.sessionVariables = {
 	librecad # FOSS 2D Cad Alternative
 	freecad
 	bambu-studio # Bambu Lab 3D printer slicer
+	unstable.orca-slicer # Bambu-compatible slicer (fork of Bambu Studio)
 	nmap
 	antigravity # Google ai client
 
