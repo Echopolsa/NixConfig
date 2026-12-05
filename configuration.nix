@@ -21,6 +21,7 @@ nixpkgs.config.permittedInsecurePackages = [
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
       ./owon-vds1022.nix
+      ./freecad-mcp.nix # Claude Code <-> FreeCAD bridge (addon + MCP server)
     ];
 
   # Enable All Hardware
