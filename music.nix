@@ -4,11 +4,17 @@
 {
   environment.systemPackages = with pkgs; [
     qsynth          # GUI for FluidSynth: turns MIDI from the piano into sound
-    soundfont-fluid # FluidR3 General MIDI soundfont (the instrument samples)
     alsa-utils      # aconnect / amidi: list and wire up MIDI ports
+
+    # Soundfonts (the instrument samples). Each lands in the folder below.
+    soundfont-fluid       # FluidR3 General MIDI set (the original default)
+    soundfont-ydp-grand   # Yamaha Disklavier Pro concert grand, 5 velocity layers (~113 MB)
+    soundfont-generaluser # GeneralUser GS: GM set with a well-regarded grand piano
+
+    polyphone       # soundfont editor; also converts .sfz pianos into .sf2 for Qsynth
   ];
 
-  # Give the soundfont a stable path to point Qsynth at:
-  #   /run/current-system/sw/share/soundfonts/FluidR3_GM2-2.sf2
+  # Give soundfonts a stable path to point Qsynth at:
+  #   /run/current-system/sw/share/soundfonts/
   environment.pathsToLink = [ "/share/soundfonts" ];
 }
