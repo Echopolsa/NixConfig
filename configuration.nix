@@ -22,6 +22,7 @@ nixpkgs.config.permittedInsecurePackages = [
       ./hardware-configuration.nix
       ./owon-vds1022.nix
       ./freecad-mcp.nix # Claude Code <-> FreeCAD bridge (addon + MCP server)
+      ./music.nix # Roland FP-10 MIDI: qsynth + FluidR3 soundfont
     ];
 
   # Enable All Hardware
