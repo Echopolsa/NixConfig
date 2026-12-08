@@ -191,6 +191,7 @@ environment.sessionVariables = {
 	# docker # Virtualization and container software - Now declared below
      	qelectrotech # FOSS 2D Electrical Cad Alternative
 	discord
+	unstable.vesktop # Discord client using Chromium WebRTC; plays streams the official client can't decode (error 2012). From unstable since 25.11 lags behind and Vesktop warns when outdated
      	libreoffice # FOSS Microsoft Office Alternative
 	librecad # FOSS 2D Cad Alternative
 	freecad
