@@ -23,7 +23,7 @@ nixpkgs.config.permittedInsecurePackages = [
       ./owon-vds1022.nix
       ./freecad-mcp.nix # Claude Code <-> FreeCAD bridge (addon + MCP server)
       ./music.nix # Roland FP-10 MIDI: qsynth + FluidR3 soundfont
-      ./gaming.nix # gamescope for Steam games (Rocket League monitor/refresh fix)
+      ./display.nix # GNOME variable refresh rate (VRR) for the Samsung G7
     ];
 
   # Enable All Hardware
