@@ -64,6 +64,11 @@ in
   environment.etc."xdg/openxr/1/active_runtime.json".source =
     "${wivrnPkg}/share/openxr/1/openxr_wivrn.json";
 
+  # WayVR (formerly WlxOverlay-S): shows desktop monitors as panels in VR.
+  # Run `wayvr` while the headset is connected; GNOME asks which screens to share.
+  # From stable for the same glibc reason as WiVRn above.
+  environment.systemPackages = [ pkgs.wayvr ];
+
   # No Proton needed: BeamNG's native Linux build (Vulkan) does OpenXR VR itself.
   # Steam launch options for BeamNG:
   #   OXR_PARALLEL_VIEWS=1 PRESSURE_VESSEL_FILESYSTEMS_RW=$XDG_RUNTIME_DIR/wivrn/comp_ipc %command% -vulkan -vr
