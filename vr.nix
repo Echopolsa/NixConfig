@@ -14,18 +14,20 @@ let
   # XR_ERROR_RUNTIME_UNAVAILABLE. Keep WiVRn on the same channel as Steam.
   wivrnPkg = pkgs.wivrn.overrideAttrs (final: prev: {
     version = "26.11";
-    # Stable recipe also wraps wivrn-dashboard, which we don't build; wrap only the server.
-    preFixup = ''
-      wrapProgram "$out/bin/wivrn-server" \
-        --prefix LD_LIBRARY_PATH : ${pkgs.lib.makeLibraryPath [ pkgs.sdl2-compat pkgs.udev ]}
-    '';
     # 26.11 needs hexdump at build time; the stable (26.2.3) recipe lacks it.
     nativeBuildInputs = prev.nativeBuildInputs ++ [ pkgs.hexdump ];
-    # Skip the Qt dashboard GUI: its QML deps (kirigami-addons) don't resolve
-    # with the stable recipe. Pairing works via `wivrnctl pair` instead.
-    cmakeFlags = (builtins.filter (f: !(pkgs.lib.hasInfix "WIVRN_BUILD_DASHBOARD" f || pkgs.lib.hasInfix "GIT_DESC" f)) prev.cmakeFlags)
+    # Dashboard GUI (pairing, USB connect): 26.11 also needs kirigami-addons.
+    buildInputs = prev.buildInputs ++ [ pkgs.kdePackages.kirigami-addons ];
+    # The dashboard's configure step checks for the kirigami QML modules only in
+    # Qt's own dir and WiVRn's install dir; on Nix they live in their own store
+    # paths, so the REQUIRED check fails even though they exist. They're runtime
+    # deps (wrapQtApp adds their QML paths to the dashboard), so make the check
+    # non-fatal.
+    postPatch = (prev.postPatch or "") + ''
+      sed -i 's/ecm_find_qmlmodule(\(org\.kde\.[a-z.]*\) REQUIRED)/ecm_find_qmlmodule(\1)/' dashboard/CMakeLists.txt
+    '';
+    cmakeFlags = (builtins.filter (f: !(pkgs.lib.hasInfix "GIT_DESC" f)) prev.cmakeFlags)
       ++ [
-        (pkgs.lib.cmakeBool "WIVRN_BUILD_DASHBOARD" false)
         # 26.x renamed GIT_DESC -> GIT_TAG (no .git in the source tarball).
         (pkgs.lib.cmakeFeature "GIT_TAG" "v${final.version}")
       ];
@@ -63,6 +65,12 @@ in
   # without a per-user active_runtime.json.
   environment.etc."xdg/openxr/1/active_runtime.json".source =
     "${wivrnPkg}/share/openxr/1/openxr_wivrn.json";
+
+  # adb on the PATH for wired (USB) streaming troubleshooting. The dashboard
+  # brings its own adb and handles USB connect itself; device permissions come
+  # from systemd 258's built-in uaccess rule for adb interfaces (needs the
+  # Quest in developer mode + "Allow USB debugging" accepted in the headset).
+  programs.adb.enable = true;
 
   # WayVR (formerly WlxOverlay-S): shows desktop monitors as panels in VR.
   # Run `wayvr` while the headset is connected; GNOME asks which screens to share.
