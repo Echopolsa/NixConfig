@@ -2,16 +2,33 @@
 # Added 2026-12-15.
 { config, pkgs, ... }:
 let
-  unstable = import <nixos-unstable> { config.allowUnfree = true; };
   # The Quest app (Meta store) tracks the latest WiVRn release, and client +
   # server versions must match ("incompatible server version" otherwise).
-  # nixpkgs unstable only has 26.9, so override it to 26.11 (2026-11-28).
+  # nixpkgs only had 26.9, so override it to 26.11 (2026-11-28).
   # WiVRn builds against a pinned, patched Monado commit; it's listed in the
   # source's `monado-rev` file and must be bumped together with the version.
-  # When nixpkgs catches up (check: nix-instantiate --eval -E
-  # '(import <nixos-unstable> {}).wivrn.version'), go back to plain unstable.wivrn.
-  wivrnPkg = unstable.wivrn.overrideAttrs (final: prev: {
+  #
+  # Built from STABLE pkgs on purpose: the game loads libopenxr_wivrn.so into
+  # its own process, which uses Steam's (stable, glibc 2.40) libc. An
+  # unstable-built WiVRn needs glibc 2.43 -> BeamNG gets
+  # XR_ERROR_RUNTIME_UNAVAILABLE. Keep WiVRn on the same channel as Steam.
+  wivrnPkg = pkgs.wivrn.overrideAttrs (final: prev: {
     version = "26.11";
+    # Stable recipe also wraps wivrn-dashboard, which we don't build; wrap only the server.
+    preFixup = ''
+      wrapProgram "$out/bin/wivrn-server" \
+        --prefix LD_LIBRARY_PATH : ${pkgs.lib.makeLibraryPath [ pkgs.sdl2-compat pkgs.udev ]}
+    '';
+    # 26.11 needs hexdump at build time; the stable (26.2.3) recipe lacks it.
+    nativeBuildInputs = prev.nativeBuildInputs ++ [ pkgs.hexdump ];
+    # Skip the Qt dashboard GUI: its QML deps (kirigami-addons) don't resolve
+    # with the stable recipe. Pairing works via `wivrnctl pair` instead.
+    cmakeFlags = (builtins.filter (f: !(pkgs.lib.hasInfix "WIVRN_BUILD_DASHBOARD" f || pkgs.lib.hasInfix "GIT_DESC" f)) prev.cmakeFlags)
+      ++ [
+        (pkgs.lib.cmakeBool "WIVRN_BUILD_DASHBOARD" false)
+        # 26.x renamed GIT_DESC -> GIT_TAG (no .git in the source tarball).
+        (pkgs.lib.cmakeFeature "GIT_TAG" "v${final.version}")
+      ];
     src = pkgs.fetchFromGitHub {
       owner = "wivrn";
       repo = "wivrn";
@@ -49,5 +66,5 @@ in
 
   # No Proton needed: BeamNG's native Linux build (Vulkan) does OpenXR VR itself.
   # Steam launch options for BeamNG:
-  #   OXR_PARALLEL_VIEWS=1 PRESSURE_VESSEL_FILESYSTEMS_RW=$XDG_RUNTIME_DIR/wivrn/comp_ipc %command%
+  #   OXR_PARALLEL_VIEWS=1 PRESSURE_VESSEL_FILESYSTEMS_RW=$XDG_RUNTIME_DIR/wivrn/comp_ipc %command% -vulkan -vr
 }
