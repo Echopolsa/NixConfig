@@ -24,7 +24,7 @@ nixpkgs.config.permittedInsecurePackages = [
       ./freecad-mcp.nix # Claude Code <-> FreeCAD bridge (addon + MCP server)
       ./music.nix # Roland FP-10 MIDI: qsynth + FluidR3 soundfont
       ./display.nix # GNOME variable refresh rate (VRR) for the Samsung G7
-      ./vr.nix # Quest 2 streaming via WiVRn (OpenXR) for BeamNG under Proton
+      ./vr.nix # Quest 2 streaming via WiVRn (OpenXR) for BeamNG (native Linux build)
     ];
 
   # Enable All Hardware

@@ -1,4 +1,4 @@
-# Quest 2 VR streaming via WiVRn (OpenXR runtime), for BeamNG under Proton.
+# Quest 2 VR streaming via WiVRn (OpenXR runtime), for BeamNG native Linux build.
 # Added 2026-12-15.
 { config, pkgs, ... }:
 let
@@ -22,6 +22,7 @@ in
   environment.etc."xdg/openxr/1/active_runtime.json".source =
     "${wivrnPkg}/share/openxr/1/openxr_wivrn.json";
 
-  # GE-Proton as an extra Steam compatibility tool (shows up in the Proton list).
-  programs.steam.extraCompatPackages = [ unstable.proton-ge-bin ];
+  # No Proton needed: BeamNG's native Linux build (Vulkan) does OpenXR VR itself.
+  # Steam launch options for BeamNG:
+  #   OXR_PARALLEL_VIEWS=1 PRESSURE_VESSEL_FILESYSTEMS_RW=$XDG_RUNTIME_DIR/wivrn/comp_ipc %command%
 }
