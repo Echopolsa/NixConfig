@@ -26,6 +26,7 @@ nixpkgs.config.permittedInsecurePackages = [
       ./display.nix # GNOME variable refresh rate (VRR) for the Samsung G7
       ./sim-input.nix # udev fix so the ODDOR handbrake is usable as a joystick
       ./vr.nix # Quest 2 streaming via WiVRn (OpenXR) for BeamNG (native Linux build)
+      ./gpu-screen-recorder.nix # Instant replay (ShadowPlay-style), Alt+Z overlay
     ];
 
   # Enable All Hardware
