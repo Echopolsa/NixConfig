@@ -27,6 +27,8 @@ nixpkgs.config.permittedInsecurePackages = [
       ./sim-input.nix # udev fix so the ODDOR handbrake is usable as a joystick
       ./vr.nix # Quest 2 streaming via WiVRn (OpenXR) for BeamNG (native Linux build)
       ./gpu-screen-recorder.nix # Instant replay (ShadowPlay-style), Alt+Z overlay
+      ./vmware-usb-passthrough.nix # netgear-vm / netgear-host: move USB Wi-Fi between host and VMs
+      ./swap.nix # 16 GiB swap file (host had none; froze under VM memory load 2026-12-23)
     ];
 
   # Enable All Hardware
