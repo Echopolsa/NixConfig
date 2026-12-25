@@ -29,6 +29,8 @@ nixpkgs.config.permittedInsecurePackages = [
       ./gpu-screen-recorder.nix # Instant replay (ShadowPlay-style), Alt+Z overlay
       ./vmware-usb-passthrough.nix # netgear-vm / netgear-host: move USB Wi-Fi between host and VMs
       ./swap.nix # 16 GiB swap file (host had none; froze under VM memory load 2026-12-23)
+      ./soundboard.nix # Stream Deck soundboard: "Soundboard FX" sink + "Mic + Soundboard" virtual mic
+      ./arduino.nix # Arduino IDE/CLI on the host + udev for Giga DFU uploads (no VM passthrough)
     ];
 
   # Enable All Hardware
