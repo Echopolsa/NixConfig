@@ -31,6 +31,7 @@ nixpkgs.config.permittedInsecurePackages = [
       ./swap.nix # 16 GiB swap file (host had none; froze under VM memory load 2026-12-23)
       ./soundboard.nix # Stream Deck soundboard: "Soundboard FX" sink + "Mic + Soundboard" virtual mic
       ./arduino.nix # Arduino IDE/CLI on the host + udev for Giga DFU uploads (no VM passthrough)
+      ./streamdeck.nix # Stream Deck XL: streamdeck-ui autostart + ydotool/playerctl helpers (Windows layout port)
     ];
 
   # Enable All Hardware
